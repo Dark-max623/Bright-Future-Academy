@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/* ===========================
+   THEME CUSTOMIZATION (v4)
+=========================== */
+@theme {
+  /* Custom Colors */
+  --color-primary: #f7c027;
+  --color-dark: #333333;
+
+  /* Font */
+  --font-poppins: "Poppins", sans-serif;
+}
+
+/* ===========================
+    BASE DEFAULTS
+=========================== */
+@layer base {
+  html {
+    font-family: var(--font-poppins);
+  }
+}
+
+/* ===========================
+    COMPONENTS
+=========================== */
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-3 rounded-md font-medium 
+           hover:bg-[#e5b023] transition-colors duration-300;
+  }
+
+  .card-shadow {
+    box-shadow: 0 10px 25px -3px rgb(0 0 0 / 0.1);
+    transition: box-shadow 0.3s ease;
+  }
+
+  .card-shadow:hover {
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+  }
+}
+
+/* ===========================
+    CUSTOM UTILITIES
+=========================== */
+@utility text-dark {
+  color: var(--color-dark);
+}

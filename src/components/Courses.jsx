@@ -46,78 +46,97 @@ const Courses = () => {
   ];
 
   return (
-    <section className="py-16 bg-gray-50">
+    <section className="py-20 bg-gray-100">
       <div className="max-w-7xl mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-dark mb-4">Popular Course</h2>
-          <p className="text-gray-600 text-lg italic">Limitless learning, more possibilities</p>
+
+        {/* Section Header */}
+        <div className="text-center mb-14">
+          <h2 className="text-4xl font-extrabold text-gray-800">Popular Courses</h2>
+          <p className="text-gray-600 mt-2 italic text-lg">
+            Limitless learning, more possibilities
+          </p>
         </div>
 
-        <div className="relative">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-            {courses.map((course, index) => (
-              <div key={index} className="bg-white rounded-lg overflow-hidden card-shadow">
-                <div className="relative h-48 bg-gray-200">
+        {/* Course Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {courses.map((course, index) => (
+            <div 
+              key={index} 
+              className="bg-white rounded-xl shadow-md hover:shadow-xl transition-all overflow-hidden"
+            >
+              {/* Image */}
+              <div className="h-48 w-full overflow-hidden">
+                <img 
+                  src={course.image}
+                  alt={course.title}
+                  className="w-full h-full object-cover hover:scale-110 transition-transform"
+                />
+              </div>
+
+              {/* Content */}
+              <div className="p-6">
+                <h3 className="text-lg font-bold text-gray-800 mb-2">{course.title}</h3>
+
+                {/* Trainer */}
+                <div className="flex items-center mb-3">
                   <img 
-                    src={course.image} 
-                    alt={course.title}
-                    className="w-full h-full object-cover"
+                    src={course.trainer}
+                    alt={course.trainerName}
+                    className="w-9 h-9 rounded-full mr-2"
                   />
+                  <span className="text-sm text-gray-600">{course.trainerName}</span>
                 </div>
-                <div className="p-6">
-                  <h3 className="text-lg font-bold text-dark mb-2">{course.title}</h3>
-                  <div className="flex items-center mb-3">
-                    <img 
-                      src={course.trainer} 
-                      alt={course.trainerName}
-                      className="w-8 h-8 rounded-full mr-2"
-                    />
-                    <span className="text-sm text-gray-600">{course.trainerName}</span>
+
+                {/* Price + Stats */}
+                <div className="flex justify-between items-center mb-4">
+                  {/* Price */}
+                  <div className="flex items-center">
+                    {course.originalPrice ? (
+                      <>
+                        <span className="text-blue-600 font-bold text-lg">{course.price}</span>
+                        <span className="text-gray-500 line-through ml-2 text-sm">
+                          {course.originalPrice}
+                        </span>
+                      </>
+                    ) : (
+                      <span className="text-green-600 font-bold text-lg">{course.price}</span>
+                    )}
                   </div>
-                  <div className="flex justify-between items-center mb-3">
+
+                  {/* Stats */}
+                  <div className="flex gap-4 text-gray-500">
                     <div className="flex items-center">
-                      {course.originalPrice ? (
-                        <>
-                          <span className="text-primary font-bold text-lg">{course.price}</span>
-                          <span className="text-gray-500 line-through ml-2 text-sm">{course.originalPrice}</span>
-                        </>
-                      ) : (
-                        <span className="text-green-600 font-bold text-lg">{course.price}</span>
-                      )}
+                      <FaUsers className="mr-1" size={14} />
+                      <span className="text-sm">{course.students}</span>
                     </div>
-                    <div className="flex gap-3 text-gray-500">
-                      <div className="flex items-center">
-                        <FaUsers className="mr-1" size={14} />
-                        <span className="text-sm">{course.students}</span>
-                      </div>
-                      <div className="flex items-center">
-                        <FaEye className="mr-1" size={14} />
-                        <span className="text-sm">{course.views}</span>
-                      </div>
+                    <div className="flex items-center">
+                      <FaEye className="mr-1" size={14} />
+                      <span className="text-sm">{course.views}</span>
                     </div>
                   </div>
                 </div>
               </div>
-            ))}
-          </div>
-
-          <div className="flex justify-between items-center">
-            <div className="flex gap-2">
-              <button className="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
-                <FaArrowLeft />
-              </button>
-              <button className="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
-                <FaArrowRight />
-              </button>
             </div>
-          </div>
+          ))}
         </div>
 
+        {/* Navigation Buttons */}
+        <div className="flex justify-center gap-4 mt-10">
+          <button className="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all">
+            <FaArrowLeft />
+          </button>
+          <button className="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all">
+            <FaArrowRight />
+          </button>
+        </div>
+
+        {/* View More */}
         <div className="text-center mt-12">
-          <button className="btn-primary px-8 py-3">
+          <button className="px-10 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow hover:bg-blue-700 transition-all">
             VIEW MORE
           </button>
         </div>
+
       </div>
     </section>
   );

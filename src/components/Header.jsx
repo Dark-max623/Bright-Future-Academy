@@ -11,7 +11,7 @@ const Header = () => {
           </span>
           <span className="flex items-center gap-1">
             <i className="fas fa-phone"></i>
-            +1 (555) 123-4567
+            +254111933103
           </span>
         </div>
         <div className="flex gap-4">
