@@ -45,13 +45,14 @@ const Register = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log('Form submitted:', formData);
+    alert('Thank you for registering! We will contact you soon.');
   };
 
   return (
     <section
       className="py-20 bg-cover bg-center bg-no-repeat"
       style={{
-        backgroundImage: 'linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url(/images/register-bg.jpg)'
+        backgroundImage: 'linear-gradient(rgba(30, 58, 138, 0.85), rgba(37, 99, 235, 0.85)), url(/images/register-bg.jpg)'
       }}
     >
       <div className="max-w-7xl mx-auto px-4">
@@ -60,8 +61,8 @@ const Register = () => {
           {/* LEFT SIDE — TEXT + COUNTDOWN */}
           <div className="text-white">
             <h2 className="text-5xl font-extrabold mb-6">REGISTER NOW</h2>
-            <p className="text-lg mb-10 text-gray-200">
-              Limited time offer for new students. Don’t miss this opportunity!
+            <p className="text-lg mb-10 text-blue-100 leading-relaxed">
+              Limited time offer for new students. Secure your spot at Bright Future Academy and begin your journey to academic excellence today!
             </p>
 
             <div className="grid grid-cols-4 gap-4 max-w-md">
@@ -71,18 +72,19 @@ const Register = () => {
                 { label: "Minutes", value: timeLeft.minutes },
                 { label: "Seconds", value: timeLeft.seconds }
               ].map((item, i) => (
-                <div key={i} className="bg-white/90 text-gray-900 text-center py-4 rounded-lg shadow-md">
+                <div key={i} className="bg-white/90 text-[#1E3A8A] text-center py-4 rounded-lg shadow-md border-2 border-[#FBBF24]">
                   <div className="text-3xl font-bold">
                     {item.value.toString().padStart(2, "0")}
                   </div>
-                  <div className="text-sm font-medium">{item.label}</div>
+                  <div className="text-sm font-medium text-gray-600">{item.label}</div>
                 </div>
               ))}
             </div>
           </div>
 
           {/* RIGHT SIDE — FORM */}
-          <div className="bg-white rounded-lg p-8 shadow-xl">
+          <div className="bg-white rounded-xl p-8 shadow-2xl border border-gray-100">
+            <h3 className="text-2xl font-bold text-[#1E3A8A] mb-6 text-center">Secure Your Spot</h3>
             <form onSubmit={handleSubmit} className="space-y-6">
 
               <div>
@@ -92,7 +94,7 @@ const Register = () => {
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] focus:border-[#1E3A8A] transition-colors"
                   placeholder="Enter your full name"
                   required
                 />
@@ -105,7 +107,7 @@ const Register = () => {
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] focus:border-[#1E3A8A] transition-colors"
                   placeholder="Enter your email"
                   required
                 />
@@ -118,7 +120,7 @@ const Register = () => {
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] focus:border-[#1E3A8A] transition-colors"
                   placeholder="Enter your phone number"
                   required
                 />
@@ -126,10 +128,14 @@ const Register = () => {
 
               <button
                 type="submit"
-                className="w-full bg-blue-600 text-white py-4 rounded-md text-lg font-semibold hover:bg-blue-700 transition-all"
+                className="w-full bg-[#1E3A8A] hover:bg-[#2563EB] text-white py-4 rounded-lg text-lg font-semibold transition-all duration-300 shadow-lg hover:shadow-xl"
               >
                 GET IT NOW
               </button>
+
+              <p className="text-center text-gray-600 text-sm mt-4">
+                Limited spots available. Apply before the timer runs out!
+              </p>
             </form>
           </div>
 

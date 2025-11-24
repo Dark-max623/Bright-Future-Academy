@@ -1,23 +1,31 @@
+// src/App.js
 import React from 'react';
-import Header from './components/Header';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navigation from './components/Navigation';
-import Hero from './components/Hero';
-import Features from './components/Features';
-import Courses from './components/Courses';
-import Register from './components/Register';
-import WhyChooseUs from './components/WhyChooseUs';
+import Home from './pages/Home';
+import About from './pages/About';
+import Academics from './pages/Academics';
+import Admission from './pages/Admission';
+import NewsEvents from './pages/NewsEvents';
+import Gallery from './pages/Gallery';
+import Contact from './pages/Contact';
 
 function App() {
   return (
-    <div className="App">
-      <Header />
-      <Navigation />
-      <Hero />
-      <Features />
-      <Courses />
-      <Register />
-      <WhyChooseUs />
-    </div>
+    <Router>
+      <div className="App">
+        <Navigation />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/academics" element={<Academics />} />
+          <Route path="/admission" element={<Admission />} />
+          <Route path="/news-events" element={<NewsEvents />} />
+          <Route path="/gallery" element={<Gallery />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
+      </div>
+    </Router>
   );
 }
 
